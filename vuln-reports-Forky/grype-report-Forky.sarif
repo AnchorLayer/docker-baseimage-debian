@@ -1669,6 +1669,48 @@
               }
             },
             {
+              "id": "CVE-2026-88823-libssl3t64",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-88823 high vulnerability for libssl3t64 package"
+              },
+              "fullDescription": {
+                "text": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is empty, therefore produces or verifies messages whose authentication tag does not cover the AAD supplied before the empty fragment.  Impact summary: Data an application intended to authenticate alongside a message is silently left unauthenticated. An attacker can forge the AAD of such a message.  CWE: CWE-325: Missing Cryptographic Step  Description: An application passing AAD in multiple chunks of which some have zero length will have the previous AAD chunks effectively unauthenticated. Also, on context re-initialisation, the AAD was not reset, which meant that any AAD accumulated from the previous context usage were also included in the AAD of the new message.  The fix makes a zero-length AAD update a no-op and clears any accumulated AAD whenever the context is re-initialised with a key or a nonce. A re-initialisation that only changes parameters keeps the AAD.  FIPS impact: no The FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved algorithm and is implemented only in the default provider, outside the OpenSSL FIPS module boundary."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88823",
+              "help": {
+                "text": "Vulnerability CVE-2026-88823\nSeverity: high\nPackage: libssl3t64\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)",
+                "markdown": "**Vulnerability CVE-2026-88823**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libssl3t64  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libssl3t64@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "CVE-2026-88823-openssl-provider-legacy",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-88823 high vulnerability for openssl-provider-legacy package"
+              },
+              "fullDescription": {
+                "text": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is empty, therefore produces or verifies messages whose authentication tag does not cover the AAD supplied before the empty fragment.  Impact summary: Data an application intended to authenticate alongside a message is silently left unauthenticated. An attacker can forge the AAD of such a message.  CWE: CWE-325: Missing Cryptographic Step  Description: An application passing AAD in multiple chunks of which some have zero length will have the previous AAD chunks effectively unauthenticated. Also, on context re-initialisation, the AAD was not reset, which meant that any AAD accumulated from the previous context usage were also included in the AAD of the new message.  The fix makes a zero-length AAD update a no-op and clears any accumulated AAD whenever the context is re-initialised with a key or a nonce. A re-initialisation that only changes parameters keeps the AAD.  FIPS impact: no The FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved algorithm and is implemented only in the default provider, outside the OpenSSL FIPS module boundary."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88823",
+              "help": {
+                "text": "Vulnerability CVE-2026-88823\nSeverity: high\nPackage: openssl-provider-legacy\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)",
+                "markdown": "**Vulnerability CVE-2026-88823**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | openssl-provider-legacy  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/openssl-provider-legacy@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
               "id": "CVE-2026-121758-libc-bin",
               "name": "DpkgMatcherExactIndirectMatch",
               "shortDescription": {
@@ -1837,6 +1879,48 @@
               }
             },
             {
+              "id": "CVE-2026-120666-libssl3t64",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-120666 medium vulnerability for libssl3t64 package"
+              },
+              "fullDescription": {
+                "text": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using AES-SIV may have that data excluded from authentication, while the call still reports success.  Impact summary: Data an application intended to authenticate within a message is silently left unauthenticated. An attacker can forge the AAD in messages sent or received by such an application.  CWE: CWE-345: Insufficient Verification of Data Authenticity  Description: AES-SIV in the default provider is an AEAD mode, and EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece of additional authenticated data (AAD) into the S2V state before the tag is computed. When an application supplies AAD after the plaintext, aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already been computed and that state is never read again. The call returns success and leaves nothing on the error queue.  Only applications that use AES-SIV through the default provider and pass AAD in that order are exposed. The usual sequence, setting the tag and supplying AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS implementations do not use AES-SIV this way. Other AEAD ciphers either reject late AAD or authenticate it.  A signer that supplies AAD after the plaintext produces a tag covering only the AAD sent before it, so an attacker can drop the later AAD and the message still verifies. The severity is Low because the flaw depends on an unusual call order chosen by the application.  FIPS impact: no The AES-SIV algorithms are not FIPS validated."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-120666",
+              "help": {
+                "text": "Vulnerability CVE-2026-120666\nSeverity: medium\nPackage: libssl3t64\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)",
+                "markdown": "**Vulnerability CVE-2026-120666**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libssl3t64  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libssl3t64@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
+                ],
+                "security-severity": "6.5"
+              }
+            },
+            {
+              "id": "CVE-2026-120666-openssl-provider-legacy",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-120666 medium vulnerability for openssl-provider-legacy package"
+              },
+              "fullDescription": {
+                "text": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using AES-SIV may have that data excluded from authentication, while the call still reports success.  Impact summary: Data an application intended to authenticate within a message is silently left unauthenticated. An attacker can forge the AAD in messages sent or received by such an application.  CWE: CWE-345: Insufficient Verification of Data Authenticity  Description: AES-SIV in the default provider is an AEAD mode, and EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece of additional authenticated data (AAD) into the S2V state before the tag is computed. When an application supplies AAD after the plaintext, aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already been computed and that state is never read again. The call returns success and leaves nothing on the error queue.  Only applications that use AES-SIV through the default provider and pass AAD in that order are exposed. The usual sequence, setting the tag and supplying AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS implementations do not use AES-SIV this way. Other AEAD ciphers either reject late AAD or authenticate it.  A signer that supplies AAD after the plaintext produces a tag covering only the AAD sent before it, so an attacker can drop the later AAD and the message still verifies. The severity is Low because the flaw depends on an unusual call order chosen by the application.  FIPS impact: no The AES-SIV algorithms are not FIPS validated."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-120666",
+              "help": {
+                "text": "Vulnerability CVE-2026-120666\nSeverity: medium\nPackage: openssl-provider-legacy\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)",
+                "markdown": "**Vulnerability CVE-2026-120666**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | openssl-provider-legacy  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/openssl-provider-legacy@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
+                ],
+                "security-severity": "6.5"
+              }
+            },
+            {
               "id": "CVE-2026-95691-libssl3t64",
               "name": "DpkgMatcherExactIndirectMatch",
               "shortDescription": {
@@ -1889,8 +1973,8 @@
               },
               "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-121757",
               "help": {
-                "text": "Vulnerability CVE-2026-121757\nSeverity: medium\nPackage: libc-bin\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)",
-                "markdown": "**Vulnerability CVE-2026-121757**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libc-bin  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)  |\n"
+                "text": "Vulnerability CVE-2026-121757\nSeverity: medium\nPackage: libc-bin\nVersion: 2.43-7\nFix Version: 2.43-9\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)",
+                "markdown": "**Vulnerability CVE-2026-121757**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libc-bin  | 2.43-7  | 2.43-9  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)  |\n"
               },
               "properties": {
                 "purls": [
@@ -1910,8 +1994,8 @@
               },
               "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-121757",
               "help": {
-                "text": "Vulnerability CVE-2026-121757\nSeverity: medium\nPackage: libc-gconv-modules-extra\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)",
-                "markdown": "**Vulnerability CVE-2026-121757**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libc-gconv-modules-extra  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)  |\n"
+                "text": "Vulnerability CVE-2026-121757\nSeverity: medium\nPackage: libc-gconv-modules-extra\nVersion: 2.43-7\nFix Version: 2.43-9\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)",
+                "markdown": "**Vulnerability CVE-2026-121757**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libc-gconv-modules-extra  | 2.43-7  | 2.43-9  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)  |\n"
               },
               "properties": {
                 "purls": [
@@ -1931,8 +2015,8 @@
               },
               "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-121757",
               "help": {
-                "text": "Vulnerability CVE-2026-121757\nSeverity: medium\nPackage: libc6\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)",
-                "markdown": "**Vulnerability CVE-2026-121757**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libc6  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)  |\n"
+                "text": "Vulnerability CVE-2026-121757\nSeverity: medium\nPackage: libc6\nVersion: 2.43-7\nFix Version: 2.43-9\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)",
+                "markdown": "**Vulnerability CVE-2026-121757**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libc6  | 2.43-7  | 2.43-9  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757)  |\n"
               },
               "properties": {
                 "purls": [
@@ -2023,48 +2107,6 @@
                   "pkg:deb/debian/libc6@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
                 ],
                 "security-severity": "7.0"
-              }
-            },
-            {
-              "id": "CVE-2026-88823-libssl3t64",
-              "name": "DpkgMatcherExactIndirectMatch",
-              "shortDescription": {
-                "text": "CVE-2026-88823 high vulnerability for libssl3t64 package"
-              },
-              "fullDescription": {
-                "text": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is empty, therefore produces or verifies messages whose authentication tag does not cover the AAD supplied before the empty fragment.  Impact summary: Data an application intended to authenticate alongside a message is silently left unauthenticated. An attacker can forge the AAD of such a message.  CWE: CWE-325: Missing Cryptographic Step  Description: An application passing AAD in multiple chunks of which some have zero length will have the previous AAD chunks effectively unauthenticated. Also, on context re-initialisation, the AAD was not reset, which meant that any AAD accumulated from the previous context usage were also included in the AAD of the new message.  The fix makes a zero-length AAD update a no-op and clears any accumulated AAD whenever the context is re-initialised with a key or a nonce. A re-initialisation that only changes parameters keeps the AAD.  FIPS impact: no The FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved algorithm and is implemented only in the default provider, outside the OpenSSL FIPS module boundary."
-              },
-              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88823",
-              "help": {
-                "text": "Vulnerability CVE-2026-88823\nSeverity: high\nPackage: libssl3t64\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)",
-                "markdown": "**Vulnerability CVE-2026-88823**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libssl3t64  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)  |\n"
-              },
-              "properties": {
-                "purls": [
-                  "pkg:deb/debian/libssl3t64@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
-                ],
-                "security-severity": "7.5"
-              }
-            },
-            {
-              "id": "CVE-2026-88823-openssl-provider-legacy",
-              "name": "DpkgMatcherExactIndirectMatch",
-              "shortDescription": {
-                "text": "CVE-2026-88823 high vulnerability for openssl-provider-legacy package"
-              },
-              "fullDescription": {
-                "text": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is empty, therefore produces or verifies messages whose authentication tag does not cover the AAD supplied before the empty fragment.  Impact summary: Data an application intended to authenticate alongside a message is silently left unauthenticated. An attacker can forge the AAD of such a message.  CWE: CWE-325: Missing Cryptographic Step  Description: An application passing AAD in multiple chunks of which some have zero length will have the previous AAD chunks effectively unauthenticated. Also, on context re-initialisation, the AAD was not reset, which meant that any AAD accumulated from the previous context usage were also included in the AAD of the new message.  The fix makes a zero-length AAD update a no-op and clears any accumulated AAD whenever the context is re-initialised with a key or a nonce. A re-initialisation that only changes parameters keeps the AAD.  FIPS impact: no The FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved algorithm and is implemented only in the default provider, outside the OpenSSL FIPS module boundary."
-              },
-              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88823",
-              "help": {
-                "text": "Vulnerability CVE-2026-88823\nSeverity: high\nPackage: openssl-provider-legacy\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)",
-                "markdown": "**Vulnerability CVE-2026-88823**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | openssl-provider-legacy  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88823](https://security-tracker.debian.org/tracker/CVE-2026-88823)  |\n"
-              },
-              "properties": {
-                "purls": [
-                  "pkg:deb/debian/openssl-provider-legacy@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
-                ],
-                "security-severity": "7.5"
               }
             },
             {
@@ -2170,6 +2212,48 @@
                   "pkg:deb/debian/libpam0g@1.7.0-8?arch=amd64\u0026distro=debian\u0026upstream=pam"
                 ],
                 "security-severity": "6.9"
+              }
+            },
+            {
+              "id": "CVE-2026-88822-libssl3t64",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-88822 medium vulnerability for libssl3t64 package"
+              },
+              "fullDescription": {
+                "text": "Issue summary: QUIC, when performing automated peer detection, may allow uninitialized stack data to leak into the received address which is then used as the destination for outgoing packets.  Impact summary: Applications using QUIC's automated peer detection mechanism may receive an invalid address, leading to connection loss and disclosure of uninitialized stack data to an attacker observing the outgoing network traffic.  CWE: CWE-457 (Use of Uninitialized Variable)  Description: The OpenSSL QUIC stack contains a feature in which, when using an already connected socket, it will auto-detect the peer address during the SSL handshake.  This feature uses the getpeername() function, passing a buffer of sufficient length to hold any supported address family, but passes a buffer length that is only sized such that larger addresses, such as IPv6, cannot be retrieved. The getpeername() function however, still returns the full address length, which is accepted as the valid input buffer length, leading to the address buffer containing uninitialized stack data instead of the actual peer address. The invalid peer address is then used as destination for the outgoing packets which leads to a connectivity breakage and a leakage of the uninitialized stack data to passive network observers.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected protocol is not implemented in the FIPS module."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88822",
+              "help": {
+                "text": "Vulnerability CVE-2026-88822\nSeverity: medium\nPackage: libssl3t64\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)",
+                "markdown": "**Vulnerability CVE-2026-88822**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libssl3t64  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libssl3t64@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
+                ],
+                "security-severity": "6.5"
+              }
+            },
+            {
+              "id": "CVE-2026-88822-openssl-provider-legacy",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-88822 medium vulnerability for openssl-provider-legacy package"
+              },
+              "fullDescription": {
+                "text": "Issue summary: QUIC, when performing automated peer detection, may allow uninitialized stack data to leak into the received address which is then used as the destination for outgoing packets.  Impact summary: Applications using QUIC's automated peer detection mechanism may receive an invalid address, leading to connection loss and disclosure of uninitialized stack data to an attacker observing the outgoing network traffic.  CWE: CWE-457 (Use of Uninitialized Variable)  Description: The OpenSSL QUIC stack contains a feature in which, when using an already connected socket, it will auto-detect the peer address during the SSL handshake.  This feature uses the getpeername() function, passing a buffer of sufficient length to hold any supported address family, but passes a buffer length that is only sized such that larger addresses, such as IPv6, cannot be retrieved. The getpeername() function however, still returns the full address length, which is accepted as the valid input buffer length, leading to the address buffer containing uninitialized stack data instead of the actual peer address. The invalid peer address is then used as destination for the outgoing packets which leads to a connectivity breakage and a leakage of the uninitialized stack data to passive network observers.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected protocol is not implemented in the FIPS module."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88822",
+              "help": {
+                "text": "Vulnerability CVE-2026-88822\nSeverity: medium\nPackage: openssl-provider-legacy\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)",
+                "markdown": "**Vulnerability CVE-2026-88822**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | openssl-provider-legacy  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/openssl-provider-legacy@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
+                ],
+                "security-severity": "6.5"
               }
             },
             {
@@ -2425,48 +2509,6 @@
               }
             },
             {
-              "id": "CVE-2026-88822-libssl3t64",
-              "name": "DpkgMatcherExactIndirectMatch",
-              "shortDescription": {
-                "text": "CVE-2026-88822 medium vulnerability for libssl3t64 package"
-              },
-              "fullDescription": {
-                "text": "Issue summary: QUIC, when performing automated peer detection, may allow uninitialized stack data to leak into the received address which is then used as the destination for outgoing packets.  Impact summary: Applications using QUIC's automated peer detection mechanism may receive an invalid address, leading to connection loss and disclosure of uninitialized stack data to an attacker observing the outgoing network traffic.  CWE: CWE-457 (Use of Uninitialized Variable)  Description: The OpenSSL QUIC stack contains a feature in which, when using an already connected socket, it will auto-detect the peer address during the SSL handshake.  This feature uses the getpeername() function, passing a buffer of sufficient length to hold any supported address family, but passes a buffer length that is only sized such that larger addresses, such as IPv6, cannot be retrieved. The getpeername() function however, still returns the full address length, which is accepted as the valid input buffer length, leading to the address buffer containing uninitialized stack data instead of the actual peer address. The invalid peer address is then used as destination for the outgoing packets which leads to a connectivity breakage and a leakage of the uninitialized stack data to passive network observers.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected protocol is not implemented in the FIPS module."
-              },
-              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88822",
-              "help": {
-                "text": "Vulnerability CVE-2026-88822\nSeverity: medium\nPackage: libssl3t64\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)",
-                "markdown": "**Vulnerability CVE-2026-88822**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libssl3t64  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)  |\n"
-              },
-              "properties": {
-                "purls": [
-                  "pkg:deb/debian/libssl3t64@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
-                ],
-                "security-severity": "6.5"
-              }
-            },
-            {
-              "id": "CVE-2026-88822-openssl-provider-legacy",
-              "name": "DpkgMatcherExactIndirectMatch",
-              "shortDescription": {
-                "text": "CVE-2026-88822 medium vulnerability for openssl-provider-legacy package"
-              },
-              "fullDescription": {
-                "text": "Issue summary: QUIC, when performing automated peer detection, may allow uninitialized stack data to leak into the received address which is then used as the destination for outgoing packets.  Impact summary: Applications using QUIC's automated peer detection mechanism may receive an invalid address, leading to connection loss and disclosure of uninitialized stack data to an attacker observing the outgoing network traffic.  CWE: CWE-457 (Use of Uninitialized Variable)  Description: The OpenSSL QUIC stack contains a feature in which, when using an already connected socket, it will auto-detect the peer address during the SSL handshake.  This feature uses the getpeername() function, passing a buffer of sufficient length to hold any supported address family, but passes a buffer length that is only sized such that larger addresses, such as IPv6, cannot be retrieved. The getpeername() function however, still returns the full address length, which is accepted as the valid input buffer length, leading to the address buffer containing uninitialized stack data instead of the actual peer address. The invalid peer address is then used as destination for the outgoing packets which leads to a connectivity breakage and a leakage of the uninitialized stack data to passive network observers.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected protocol is not implemented in the FIPS module."
-              },
-              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-88822",
-              "help": {
-                "text": "Vulnerability CVE-2026-88822\nSeverity: medium\nPackage: openssl-provider-legacy\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)",
-                "markdown": "**Vulnerability CVE-2026-88822**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | openssl-provider-legacy  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-88822](https://security-tracker.debian.org/tracker/CVE-2026-88822)  |\n"
-              },
-              "properties": {
-                "purls": [
-                  "pkg:deb/debian/openssl-provider-legacy@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
-                ],
-                "security-severity": "6.5"
-              }
-            },
-            {
               "id": "CVE-2026-135901-login.defs",
               "name": "DpkgMatcherExactIndirectMatch",
               "shortDescription": {
@@ -2590,48 +2632,6 @@
                   "pkg:deb/debian/passwd@1%3A4.20.3-1?arch=amd64\u0026distro=debian\u0026upstream=shadow"
                 ],
                 "security-severity": "3.6"
-              }
-            },
-            {
-              "id": "CVE-2026-120666-libssl3t64",
-              "name": "DpkgMatcherExactIndirectMatch",
-              "shortDescription": {
-                "text": "CVE-2026-120666 medium vulnerability for libssl3t64 package"
-              },
-              "fullDescription": {
-                "text": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using AES-SIV may have that data excluded from authentication, while the call still reports success.  Impact summary: Data an application intended to authenticate within a message is silently left unauthenticated. An attacker can forge the AAD in messages sent or received by such an application.  CWE: CWE-345: Insufficient Verification of Data Authenticity  Description: AES-SIV in the default provider is an AEAD mode, and EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece of additional authenticated data (AAD) into the S2V state before the tag is computed. When an application supplies AAD after the plaintext, aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already been computed and that state is never read again. The call returns success and leaves nothing on the error queue.  Only applications that use AES-SIV through the default provider and pass AAD in that order are exposed. The usual sequence, setting the tag and supplying AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS implementations do not use AES-SIV this way. Other AEAD ciphers either reject late AAD or authenticate it.  A signer that supplies AAD after the plaintext produces a tag covering only the AAD sent before it, so an attacker can drop the later AAD and the message still verifies. The severity is Low because the flaw depends on an unusual call order chosen by the application.  FIPS impact: no The AES-SIV algorithms are not FIPS validated."
-              },
-              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-120666",
-              "help": {
-                "text": "Vulnerability CVE-2026-120666\nSeverity: medium\nPackage: libssl3t64\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)",
-                "markdown": "**Vulnerability CVE-2026-120666**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | libssl3t64  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)  |\n"
-              },
-              "properties": {
-                "purls": [
-                  "pkg:deb/debian/libssl3t64@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
-                ],
-                "security-severity": "6.5"
-              }
-            },
-            {
-              "id": "CVE-2026-120666-openssl-provider-legacy",
-              "name": "DpkgMatcherExactIndirectMatch",
-              "shortDescription": {
-                "text": "CVE-2026-120666 medium vulnerability for openssl-provider-legacy package"
-              },
-              "fullDescription": {
-                "text": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using AES-SIV may have that data excluded from authentication, while the call still reports success.  Impact summary: Data an application intended to authenticate within a message is silently left unauthenticated. An attacker can forge the AAD in messages sent or received by such an application.  CWE: CWE-345: Insufficient Verification of Data Authenticity  Description: AES-SIV in the default provider is an AEAD mode, and EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece of additional authenticated data (AAD) into the S2V state before the tag is computed. When an application supplies AAD after the plaintext, aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already been computed and that state is never read again. The call returns success and leaves nothing on the error queue.  Only applications that use AES-SIV through the default provider and pass AAD in that order are exposed. The usual sequence, setting the tag and supplying AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS implementations do not use AES-SIV this way. Other AEAD ciphers either reject late AAD or authenticate it.  A signer that supplies AAD after the plaintext produces a tag covering only the AAD sent before it, so an attacker can drop the later AAD and the message still verifies. The severity is Low because the flaw depends on an unusual call order chosen by the application.  FIPS impact: no The AES-SIV algorithms are not FIPS validated."
-              },
-              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-120666",
-              "help": {
-                "text": "Vulnerability CVE-2026-120666\nSeverity: medium\nPackage: openssl-provider-legacy\nVersion: 3.6.5-1\nFix Version: 3.6.5-2\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)",
-                "markdown": "**Vulnerability CVE-2026-120666**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| medium  | openssl-provider-legacy  | 3.6.5-1  | 3.6.5-2  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-120666](https://security-tracker.debian.org/tracker/CVE-2026-120666)  |\n"
-              },
-              "properties": {
-                "purls": [
-                  "pkg:deb/debian/openssl-provider-legacy@3.6.5-1?arch=amd64\u0026distro=debian\u0026upstream=openssl"
-                ],
-                "security-severity": "6.5"
               }
             },
             {
@@ -4186,6 +4186,258 @@
                   "pkg:deb/debian/dash@0.5.12-12?arch=amd64\u0026distro=debian"
                 ],
                 "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "CVE-2026-136270-libc-bin",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-136270 high vulnerability for libc-bin package"
+              },
+              "fullDescription": {
+                "text": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+              "help": {
+                "text": "Vulnerability CVE-2026-136270\nSeverity: high\nPackage: libc-bin\nVersion: 2.43-7\nFix Version: 2.43-9\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270)",
+                "markdown": "**Vulnerability CVE-2026-136270**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc-bin  | 2.43-7  | 2.43-9  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-bin@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.8"
+              }
+            },
+            {
+              "id": "CVE-2026-146837-libc-bin",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-146837 high vulnerability for libc-bin package"
+              },
+              "fullDescription": {
+                "text": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-146837",
+              "help": {
+                "text": "Vulnerability CVE-2026-146837\nSeverity: high\nPackage: libc-bin\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837)",
+                "markdown": "**Vulnerability CVE-2026-146837**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc-bin  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-bin@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "CVE-2026-146838-libc-bin",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-146838 high vulnerability for libc-bin package"
+              },
+              "fullDescription": {
+                "text": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-146838",
+              "help": {
+                "text": "Vulnerability CVE-2026-146838\nSeverity: high\nPackage: libc-bin\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)",
+                "markdown": "**Vulnerability CVE-2026-146838**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc-bin  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-bin@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.4"
+              }
+            },
+            {
+              "id": "CVE-2026-136270-libc-gconv-modules-extra",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-136270 high vulnerability for libc-gconv-modules-extra package"
+              },
+              "fullDescription": {
+                "text": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+              "help": {
+                "text": "Vulnerability CVE-2026-136270\nSeverity: high\nPackage: libc-gconv-modules-extra\nVersion: 2.43-7\nFix Version: 2.43-9\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270)",
+                "markdown": "**Vulnerability CVE-2026-136270**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc-gconv-modules-extra  | 2.43-7  | 2.43-9  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-gconv-modules-extra@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.8"
+              }
+            },
+            {
+              "id": "CVE-2026-146837-libc-gconv-modules-extra",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-146837 high vulnerability for libc-gconv-modules-extra package"
+              },
+              "fullDescription": {
+                "text": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-146837",
+              "help": {
+                "text": "Vulnerability CVE-2026-146837\nSeverity: high\nPackage: libc-gconv-modules-extra\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837)",
+                "markdown": "**Vulnerability CVE-2026-146837**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc-gconv-modules-extra  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-gconv-modules-extra@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "CVE-2026-146838-libc-gconv-modules-extra",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-146838 high vulnerability for libc-gconv-modules-extra package"
+              },
+              "fullDescription": {
+                "text": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-146838",
+              "help": {
+                "text": "Vulnerability CVE-2026-146838\nSeverity: high\nPackage: libc-gconv-modules-extra\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)",
+                "markdown": "**Vulnerability CVE-2026-146838**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc-gconv-modules-extra  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-gconv-modules-extra@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.4"
+              }
+            },
+            {
+              "id": "CVE-2026-136270-libc6",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-136270 high vulnerability for libc6 package"
+              },
+              "fullDescription": {
+                "text": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+              "help": {
+                "text": "Vulnerability CVE-2026-136270\nSeverity: high\nPackage: libc6\nVersion: 2.43-7\nFix Version: 2.43-9\nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270)",
+                "markdown": "**Vulnerability CVE-2026-136270**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc6  | 2.43-7  | 2.43-9  | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc6@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.8"
+              }
+            },
+            {
+              "id": "CVE-2026-146837-libc6",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-146837 high vulnerability for libc6 package"
+              },
+              "fullDescription": {
+                "text": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-146837",
+              "help": {
+                "text": "Vulnerability CVE-2026-146837\nSeverity: high\nPackage: libc6\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837)",
+                "markdown": "**Vulnerability CVE-2026-146837**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc6  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc6@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "CVE-2026-146838-libc6",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-146838 high vulnerability for libc6 package"
+              },
+              "fullDescription": {
+                "text": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-146838",
+              "help": {
+                "text": "Vulnerability CVE-2026-146838\nSeverity: high\nPackage: libc6\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)",
+                "markdown": "**Vulnerability CVE-2026-146838**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| high  | libc6  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc6@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "7.4"
+              }
+            },
+            {
+              "id": "CVE-2026-145112-libc-bin",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-145112 low vulnerability for libc-bin package"
+              },
+              "fullDescription": {
+                "text": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-145112",
+              "help": {
+                "text": "Vulnerability CVE-2026-145112\nSeverity: low\nPackage: libc-bin\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112)",
+                "markdown": "**Vulnerability CVE-2026-145112**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| low  | libc-bin  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-bin@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "3.7"
+              }
+            },
+            {
+              "id": "CVE-2026-145112-libc-gconv-modules-extra",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-145112 low vulnerability for libc-gconv-modules-extra package"
+              },
+              "fullDescription": {
+                "text": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-145112",
+              "help": {
+                "text": "Vulnerability CVE-2026-145112\nSeverity: low\nPackage: libc-gconv-modules-extra\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112)",
+                "markdown": "**Vulnerability CVE-2026-145112**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| low  | libc-gconv-modules-extra  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc-gconv-modules-extra@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "3.7"
+              }
+            },
+            {
+              "id": "CVE-2026-145112-libc6",
+              "name": "DpkgMatcherExactIndirectMatch",
+              "shortDescription": {
+                "text": "CVE-2026-145112 low vulnerability for libc6 package"
+              },
+              "fullDescription": {
+                "text": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function."
+              },
+              "helpUri": "https://security-tracker.debian.org/tracker/CVE-2026-145112",
+              "help": {
+                "text": "Vulnerability CVE-2026-145112\nSeverity: low\nPackage: libc6\nVersion: 2.43-7\nFix Version: \nType: deb\nLocation: /var/lib/dpkg/status\nData Namespace: debian:distro:debian:unstable\nLink: [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112)",
+                "markdown": "**Vulnerability CVE-2026-145112**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| low  | libc6  | 2.43-7  |   | deb  | /var/lib/dpkg/status  | debian:distro:debian:unstable  | [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112)  |\n"
+              },
+              "properties": {
+                "purls": [
+                  "pkg:deb/debian/libc6@2.43-7?arch=amd64\u0026distro=debian\u0026upstream=glibc"
+                ],
+                "security-severity": "3.7"
               }
             },
             {
@@ -7950,6 +8202,96 @@
           }
         },
         {
+          "ruleId": "CVE-2026-88823-libssl3t64",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libssl3t64, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libssl3t64/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libssl3t64/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libssl3t64:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libssl3t64:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "28db510e40adfea9b1db65f8dc5dff0f60bb845f750f4efb20fa22751dc47e31:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-88823-openssl-provider-legacy",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/openssl-provider-legacy/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/openssl-provider-legacy/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.list"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "baf9f0b26f9270ccce07f0f1c48d4cecf854d3b57482dfc1ebe1ace1c9c4a88a:1"
+          }
+        },
+        {
           "ruleId": "CVE-2026-121758-libc-bin",
           "level": "warning",
           "message": {
@@ -8295,6 +8637,96 @@
           "level": "error",
           "message": {
             "text": "A high vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/openssl-provider-legacy/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/openssl-provider-legacy/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.list"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "baf9f0b26f9270ccce07f0f1c48d4cecf854d3b57482dfc1ebe1ace1c9c4a88a:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-120666-libssl3t64",
+          "level": "warning",
+          "message": {
+            "text": "A medium vulnerability in deb package: libssl3t64, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libssl3t64/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libssl3t64/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libssl3t64:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libssl3t64:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "28db510e40adfea9b1db65f8dc5dff0f60bb845f750f4efb20fa22751dc47e31:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-120666-openssl-provider-legacy",
+          "level": "warning",
+          "message": {
+            "text": "A medium vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
           },
           "locations": [
             {
@@ -8769,96 +9201,6 @@
           }
         },
         {
-          "ruleId": "CVE-2026-88823-libssl3t64",
-          "level": "error",
-          "message": {
-            "text": "A high vulnerability in deb package: libssl3t64, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "debian-forky//var/lib/dpkg/status"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1,
-                  "endLine": 1,
-                  "endColumn": 1
-                }
-              },
-              "logicalLocations": [
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/usr/share/doc/libssl3t64/copyright",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libssl3t64/copyright"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/libssl3t64:amd64.md5sums",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libssl3t64:amd64.md5sums"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "28db510e40adfea9b1db65f8dc5dff0f60bb845f750f4efb20fa22751dc47e31:1"
-          }
-        },
-        {
-          "ruleId": "CVE-2026-88823-openssl-provider-legacy",
-          "level": "error",
-          "message": {
-            "text": "A high vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "debian-forky//var/lib/dpkg/status"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1,
-                  "endLine": 1,
-                  "endColumn": 1
-                }
-              },
-              "logicalLocations": [
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/usr/share/doc/openssl-provider-legacy/copyright",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/openssl-provider-legacy/copyright"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.md5sums",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.md5sums"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.list",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.list"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "baf9f0b26f9270ccce07f0f1c48d4cecf854d3b57482dfc1ebe1ace1c9c4a88a:1"
-          }
-        },
-        {
           "ruleId": "CVE-2005-2541-tar",
           "level": "note",
           "message": {
@@ -9127,6 +9469,96 @@
           ],
           "partialFingerprints": {
             "primaryLocationLineHash": "9bbf9d7f19bdcdce5b7bd61ed0ca8f09022acfa6861931d3f67355cb5c198655:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-88822-libssl3t64",
+          "level": "warning",
+          "message": {
+            "text": "A medium vulnerability in deb package: libssl3t64, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libssl3t64/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libssl3t64/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libssl3t64:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libssl3t64:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "28db510e40adfea9b1db65f8dc5dff0f60bb845f750f4efb20fa22751dc47e31:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-88822-openssl-provider-legacy",
+          "level": "warning",
+          "message": {
+            "text": "A medium vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/openssl-provider-legacy/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/openssl-provider-legacy/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.list"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "baf9f0b26f9270ccce07f0f1c48d4cecf854d3b57482dfc1ebe1ace1c9c4a88a:1"
           }
         },
         {
@@ -9726,96 +10158,6 @@
           }
         },
         {
-          "ruleId": "CVE-2026-88822-libssl3t64",
-          "level": "warning",
-          "message": {
-            "text": "A medium vulnerability in deb package: libssl3t64, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "debian-forky//var/lib/dpkg/status"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1,
-                  "endLine": 1,
-                  "endColumn": 1
-                }
-              },
-              "logicalLocations": [
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/usr/share/doc/libssl3t64/copyright",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libssl3t64/copyright"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/libssl3t64:amd64.md5sums",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libssl3t64:amd64.md5sums"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "28db510e40adfea9b1db65f8dc5dff0f60bb845f750f4efb20fa22751dc47e31:1"
-          }
-        },
-        {
-          "ruleId": "CVE-2026-88822-openssl-provider-legacy",
-          "level": "warning",
-          "message": {
-            "text": "A medium vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "debian-forky//var/lib/dpkg/status"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1,
-                  "endLine": 1,
-                  "endColumn": 1
-                }
-              },
-              "logicalLocations": [
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/usr/share/doc/openssl-provider-legacy/copyright",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/openssl-provider-legacy/copyright"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.md5sums",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.md5sums"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.list",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.list"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "baf9f0b26f9270ccce07f0f1c48d4cecf854d3b57482dfc1ebe1ace1c9c4a88a:1"
-          }
-        },
-        {
           "ruleId": "CVE-2026-135901-login.defs",
           "level": "warning",
           "message": {
@@ -10147,96 +10489,6 @@
           ],
           "partialFingerprints": {
             "primaryLocationLineHash": "92ff0b7658cc8bcdbda198a91de1e46cddbf5b872cfe7ecca23cc471caa9afda:1"
-          }
-        },
-        {
-          "ruleId": "CVE-2026-120666-libssl3t64",
-          "level": "warning",
-          "message": {
-            "text": "A medium vulnerability in deb package: libssl3t64, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "debian-forky//var/lib/dpkg/status"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1,
-                  "endLine": 1,
-                  "endColumn": 1
-                }
-              },
-              "logicalLocations": [
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/usr/share/doc/libssl3t64/copyright",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libssl3t64/copyright"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/libssl3t64:amd64.md5sums",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libssl3t64:amd64.md5sums"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "28db510e40adfea9b1db65f8dc5dff0f60bb845f750f4efb20fa22751dc47e31:1"
-          }
-        },
-        {
-          "ruleId": "CVE-2026-120666-openssl-provider-legacy",
-          "level": "warning",
-          "message": {
-            "text": "A medium vulnerability in deb package: openssl-provider-legacy, version 3.6.5-1 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "debian-forky//var/lib/dpkg/status"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1,
-                  "endLine": 1,
-                  "endColumn": 1
-                }
-              },
-              "logicalLocations": [
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/var/lib/dpkg/status",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
-                },
-                {
-                  "name": "/usr/share/doc/openssl-provider-legacy/copyright",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/openssl-provider-legacy/copyright"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.md5sums",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.md5sums"
-                },
-                {
-                  "name": "/var/lib/dpkg/info/openssl-provider-legacy.list",
-                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/openssl-provider-legacy.list"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "baf9f0b26f9270ccce07f0f1c48d4cecf854d3b57482dfc1ebe1ace1c9c4a88a:1"
           }
         },
         {
@@ -14021,6 +14273,602 @@
           ],
           "partialFingerprints": {
             "primaryLocationLineHash": "ffd6e9f5b170aa57f2f5cc44eea7c912857bddaf1d3c218e98d46c8b34b70960:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-136270-libc-bin",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc-bin, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-bin/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-bin/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.list"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.postinst",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.postinst"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.triggers",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.triggers"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "da9a31d084050efc8f313d472111e25f275ecf6cb9f20732afbe5c08e2e94bd0:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-146837-libc-bin",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc-bin, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-bin/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-bin/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.list"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.postinst",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.postinst"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.triggers",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.triggers"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "da9a31d084050efc8f313d472111e25f275ecf6cb9f20732afbe5c08e2e94bd0:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-146838-libc-bin",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc-bin, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-bin/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-bin/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.list"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.postinst",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.postinst"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.triggers",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.triggers"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "da9a31d084050efc8f313d472111e25f275ecf6cb9f20732afbe5c08e2e94bd0:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-136270-libc-gconv-modules-extra",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc-gconv-modules-extra, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-gconv-modules-extra/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-gconv-modules-extra/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "875bc7b0795a273cd20eff7a2b4874a8843a04cdffd9e65ff27845d1e94b8a9b:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-146837-libc-gconv-modules-extra",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc-gconv-modules-extra, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-gconv-modules-extra/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-gconv-modules-extra/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "875bc7b0795a273cd20eff7a2b4874a8843a04cdffd9e65ff27845d1e94b8a9b:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-146838-libc-gconv-modules-extra",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc-gconv-modules-extra, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-gconv-modules-extra/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-gconv-modules-extra/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "875bc7b0795a273cd20eff7a2b4874a8843a04cdffd9e65ff27845d1e94b8a9b:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-136270-libc6",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc6, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc6/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc6/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb8b4b51ceb8849cdb1a9c66b7bf63b9aac813a66f2dd799daa610d58d43ad3f:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-146837-libc6",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc6, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc6/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc6/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb8b4b51ceb8849cdb1a9c66b7bf63b9aac813a66f2dd799daa610d58d43ad3f:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-146838-libc6",
+          "level": "error",
+          "message": {
+            "text": "A high vulnerability in deb package: libc6, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc6/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc6/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb8b4b51ceb8849cdb1a9c66b7bf63b9aac813a66f2dd799daa610d58d43ad3f:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-145112-libc-bin",
+          "level": "note",
+          "message": {
+            "text": "A low vulnerability in deb package: libc-bin, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-bin/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-bin/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.md5sums"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.list",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.list"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.postinst",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.postinst"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-bin.triggers",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-bin.triggers"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "da9a31d084050efc8f313d472111e25f275ecf6cb9f20732afbe5c08e2e94bd0:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-145112-libc-gconv-modules-extra",
+          "level": "note",
+          "message": {
+            "text": "A low vulnerability in deb package: libc-gconv-modules-extra, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc-gconv-modules-extra/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc-gconv-modules-extra/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc-gconv-modules-extra:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "875bc7b0795a273cd20eff7a2b4874a8843a04cdffd9e65ff27845d1e94b8a9b:1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-145112-libc6",
+          "level": "note",
+          "message": {
+            "text": "A low vulnerability in deb package: libc6, version 2.43-7 was found in image ghcr.io/anchorlayer/debian-forky:latest at: /var/lib/dpkg/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "debian-forky//var/lib/dpkg/status"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/var/lib/dpkg/status",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:d0db142ce337cd688762a5525f5a882974eb7a51864b22ad54df36dfadc7a7f7:/var/lib/dpkg/status"
+                },
+                {
+                  "name": "/usr/share/doc/libc6/copyright",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/usr/share/doc/libc6/copyright"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.conffiles"
+                },
+                {
+                  "name": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+                  "fullyQualifiedName": "ghcr.io/anchorlayer/debian-forky:latest@sha256:9b9541e7654e6cf024c3fd66634dfe5807851661e048f5e2ade14fee367b6c1a:/var/lib/dpkg/info/libc6:amd64.md5sums"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb8b4b51ceb8849cdb1a9c66b7bf63b9aac813a66f2dd799daa610d58d43ad3f:1"
           }
         },
         {
